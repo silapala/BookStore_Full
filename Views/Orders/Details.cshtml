@@ -1,0 +1,21 @@
+@model BookStoreFull.Models.Order
+@{
+    ViewData["Title"] = "Order Details";
+}
+<h2>Order #@Model.Id</h2>
+<p>Ordered: @Model.OrderDate.ToLocalTime()</p>
+<p>Total: @string.Format("{0:C}", Model.Total)</p>
+<table class="table">
+    <thead><tr><th>Book</th><th>Qty</th><th>Unit</th><th>Line</th></tr></thead>
+    <tbody>
+    @foreach(var it in Model.Items)
+    {
+        <tr>
+            <td>@it.Book?.Title</td>
+            <td>@it.Quantity</td>
+            <td>@string.Format("{0:C}", it.UnitPrice)</td>
+            <td>@string.Format("{0:C}", it.UnitPrice * it.Quantity)</td>
+        </tr>
+    }
+    </tbody>
+</table>

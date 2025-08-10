@@ -1,0 +1,10 @@
+@model BookStoreFull.Models.Book
+@{
+    ViewData["Title"] = "Details";
+}
+<h2>@Model.Title</h2>
+<p><strong>Author:</strong> @Model.Author</p>
+<p><strong>Genre:</strong> @Model.Genre</p>
+<p><strong>Price:</strong> @string.Format("{0:C}", Model.Price)</p>
+<a class="btn btn-success" href="/Cart/Add/@Model.Id">Add to Cart</a>
+<a class="btn btn-secondary" href="/Books">Back</a>

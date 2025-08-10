@@ -1,0 +1,15 @@
+@model IEnumerable<BookStoreFull.Models.Order>
+@{
+    ViewData["Title"] = "Orders";
+}
+<h2>Your Orders</h2>
+@foreach(var o in Model)
+{
+    <div class="card mb-2">
+        <div class="card-body">
+            <h5>Order #@o.Id - @o.OrderDate.ToLocalTime()</h5>
+            <p>Total: @string.Format("{0:C}", o.Total)</p>
+            <a class="btn btn-primary" href="/Orders/Details/@o.Id">Details</a>
+        </div>
+    </div>
+}

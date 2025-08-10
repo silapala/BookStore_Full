@@ -1,0 +1,11 @@
+@model BookStoreFull.Models.Book
+@{
+    ViewData["Title"] = "Delete";
+}
+<h2>Delete Book</h2>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/AdminBooks">Cancel</a>
+</form>

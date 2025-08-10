@@ -1,0 +1,31 @@
+@model List<BookStoreFull.Models.CartItemViewModel>
+@{
+    ViewData["Title"] = "Cart";
+}
+<h2>Your Cart</h2>
+@if (!Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Title</th><th>Price</th><th>Qty</th><th>Line</th><th></th></tr></thead>
+        <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@string.Format("{0:C}", item.UnitPrice)</td>
+                <td>@item.Quantity</td>
+                <td>@string.Format("{0:C}", item.LineTotal)</td>
+                <td><a class="btn btn-sm btn-danger" href="/Cart/Remove/@item.BookId">Remove</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p><strong>Total:</strong> @string.Format("{0:C}", Model.Sum(i => i.LineTotal))</p>
+    <form asp-action="Checkout" method="post">
+        <button class="btn btn-success" type="submit">Checkout</button>
+    </form>
+}
